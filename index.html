@@ -86,6 +86,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--rose);outline-offse
 .hero-in::before{content:"";position:absolute;inset:60px 8% 40px;background:radial-gradient(closest-side,rgba(255,247,244,.94),rgba(255,247,244,.7) 60%,transparent);z-index:-1;opacity:0;transition:opacity 1.6s}
 .shown .hero-in::before{opacity:1}
 .hero-in .caps{color:var(--ink)}
+.hero-in .bless{font-size:12.5px;letter-spacing:.16em;padding-left:.16em}
+@media (max-width:480px){.hero-in{padding-top:124px}}
+@media (max-width:480px) and (max-height:700px){.hero-in{padding-top:104px}}
 .hero-in>*{opacity:0;transform:translateY(16px);transition:opacity 1.2s ease,transform 1.4s var(--out);transition-delay:var(--d,0s)}
 .shown .hero-in>*{opacity:1;transform:none}
 .names{font-size:clamp(66px,20vw,94px);text-shadow:0 2px 14px rgba(255,248,245,.9);line-height:.98;margin:14px 0 4px;position:relative}
@@ -110,7 +113,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--rose);outline-offse
   <div class="amb" id="amb" aria-hidden="true"></div>
   <img class="hc l" src="img/corner.webp" alt="" loading="lazy"><img class="hc r" src="img/corner.webp" alt="" loading="lazy">
   <div class="hero-in">
-    <p class="caps" style="--d:.1s">Avec la bénédiction<br>de nos familles</p>
+    <p class="caps bless" style="--d:.1s">Avec la bénédiction<br>de nos familles</p>
     <h1 class="names script" style="--d:.3s"><span class="ink w" style="--d:.3s">Felicia</span><span class="amp">&amp;</span><span class="ink w" style="--d:1.35s">Kevin</span></h1>
     <p class="caps invite" style="--d:2s">vous invitent à leur<br>mariage traditionnel</p>
     <div class="dateline" style="--d:2.2s"><span>SAMEDI</span><b>27</b><span>MARS</span></div>
@@ -161,7 +164,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--rose);outline-offse
   </div>
 </section>
 
-<!-- ============ RÉSERVEZ LA DATE ============ -->
+<!-- ============ LE GRAND JOUR ============ -->
 <style>
 #date{padding-top:80px}
 .corner{position:absolute;width:min(44%,330px);pointer-events:none;opacity:.95}
@@ -196,7 +199,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--rose);outline-offse
 <section class="center" id="date">
   <img class="corner" src="img/corner.webp" alt="" style="top:-30px;left:-40px" loading="lazy">
   <img class="corner" src="img/corner.webp" alt="" style="top:-30px;right:-40px;transform:scaleX(-1)" loading="lazy">
-  <p class="caps rv">Réservez la date</p>
+  <p class="caps rv">Le grand jour</p>
   <div class="mono rv">
     <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
       <path id="ringPath" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0" fill="none"/>
@@ -209,7 +212,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--rose);outline-offse
   <p class="honneur rv">Nous avons l'honneur de vous convier à la célébration de notre union</p>
   <div class="bigdate rv"><div>SAMEDI</div><b>27</b><div>MARS<br>2027</div></div>
   <p class="caps rv" style="margin-top:14px">À partir de 07h00&nbsp;· Yopougon,&nbsp;Abidjan</p>
-  <p class="cult rv">L'union de deux cultures : Gouro &amp; Akan</p>
   <p class="full rv">BOYA WOKADIEE FELICIA<em>&amp;</em>DEHI BI TIZIE KEVIN</p>
   <div class="cd io" aria-label="Compte à rebours jusqu'au 27 mars 2027 à 7 heures">
     <div class="cell arc" style="--d:.05s"><b id="cdD">–</b><small>Jours</small></div>
@@ -258,7 +260,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--rose);outline-offse
     <svg class="stem" id="stem" aria-hidden="true"></svg>
     <div class="ev r">
       <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3c-3.5 0-6 4-6 9s2.5 9 6 9 6-4 6-9-2.5-9-6-9z"/><path d="M12 6v12M9.5 8.5h1M13.5 8.5h1M9.5 11.5h1M13.5 11.5h1M9.5 14.5h1M13.5 14.5h1"/></svg></span>
-      <div class="tx"><div class="t">07H00</div><h3>Cérémonie de la dot</h3><p>Les familles Gouro et Akan se réunissent selon la tradition</p></div>
+      <div class="tx"><div class="t">07H00</div><h3>Cérémonie de la dot</h3><p>Les deux familles se réunissent autour de la dot</p></div>
     </div>
     <div class="ev l">
       <span class="ic"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21v-9M9 21v-9M15 21v-9M19 21v-9M2.5 9.5 12 4l9.5 5.5z"/></svg></span>
@@ -530,7 +532,8 @@ footer .quote{font-style:italic;font-size:22px;font-weight:500;color:var(--soft)
 <style>
 #env{position:fixed;inset:0;z-index:40;pointer-events:none}
 #env .wrap{position:relative;height:100%;pointer-events:auto;perspective:1250px;cursor:pointer;--bw:min(62vw,330px,40svh)}
-.e-base{position:absolute;inset:0;background:linear-gradient(rgba(229,164,151,.72),rgba(229,164,151,.72)),url(img/paper.jpg) center/600px;transition:opacity .3s ease .22s}
+.e-base{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(110,42,21,0),rgba(110,42,21,.28)),repeating-linear-gradient(45deg,rgba(214,178,112,.38) 0 1px,transparent 1px 12px),repeating-linear-gradient(-45deg,rgba(214,178,112,.38) 0 1px,transparent 1px 12px),linear-gradient(160deg,#cf8475,#b3604f)}
+.e-base,.flL,.flR,.flB{will-change:transform}
 .fl{position:absolute;inset:0;-webkit-transform-style:preserve-3d;transform-style:preserve-3d;transition:transform 1.3s cubic-bezier(.42,0,.2,1)}
 .fl i{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;transition:opacity .45s ease}
 .fl .f{background:var(--fg),url(img/paper.jpg) center/600px}
@@ -568,18 +571,32 @@ footer .quote{font-style:italic;font-size:22px;font-weight:500;color:var(--soft)
 .e-sheen{position:absolute;inset:0;z-index:8;pointer-events:none;overflow:hidden;transition:opacity .3s}
 .e-sheen::before{content:"";position:absolute;top:0;bottom:0;left:0;width:60%;background:linear-gradient(100deg,transparent,rgba(255,250,247,.22),transparent);transform:translateX(-110%);animation:esheen 7s ease-in-out 1.5s infinite}
 @keyframes esheen{0%,60%{transform:translateX(-110%)}100%{transform:translateX(190%)}}
+.e-card{position:absolute;left:50%;top:50%;z-index:0;width:min(72vw,330px,44svh);aspect-ratio:5/7;container-type:inline-size;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--ink);background:linear-gradient(rgba(255,251,247,.9),rgba(255,248,243,.94)),url(img/paper.jpg) center/500px;border-radius:3px;box-shadow:0 2px 3px rgba(110,42,21,.12),0 40px 70px -24px rgba(80,26,10,.55);opacity:0;transform:translate(-50%,-50%) translateY(var(--y,24svh)) scale(var(--s,.96));transition:transform 1.25s cubic-bezier(.16,1,.3,1),opacity .5s ease,filter .9s ease}
+.e-card::before,.e-card::after{content:"";position:absolute;pointer-events:none}
+.e-card::before{inset:4.5cqw;border:1px solid rgba(176,138,74,.8)}
+.e-card::after{inset:6.4cqw;border:1px solid rgba(176,138,74,.42)}
+.e-card small{font:600 3.5cqw/1.6 Montserrat,sans-serif;letter-spacing:.3em;padding-left:.3em;color:#7a4a2e}
+.e-card b{font:400 19cqw/1 "Pinyon Script",cursive;color:var(--terra)}
+.e-card em{font:400 11cqw/.8 "Pinyon Script",cursive;color:var(--gold);margin:1cqw 0 -1cqw}
+.e-card .er{display:block;width:34cqw;height:1px;margin:6cqw 0 4.5cqw;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.e-card .gl{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.e-card .gl::before{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,236,200,.75),transparent);transform:translateX(-130%) skewX(-12deg)}
 #env.open .wrap{cursor:default}
-#env.open .e-base,#env.open .e-sheen{opacity:0}
-#env.open .rib{transform:scaleX(0);opacity:0}
-#env.open .bow{transform:translate(-50%,-38%) scale(.5) rotate(-16deg);opacity:0}
+#env.open .e-sheen{opacity:0}
 #env.open .openb{opacity:0;transform:translateX(-50%) translateY(10px)}
-#env.open .ft{transform:rotateX(118deg);transition-delay:.2s}
-#env.open .flL{transform:rotateY(-112deg);transition-delay:.48s}
-#env.open .flR{transform:rotateY(112deg);transition-delay:.48s}
-#env.open .flB{transform:rotateX(-118deg);transition-delay:.64s}
-#env.open .ft i{opacity:0;transition-delay:.88s}
-#env.open .flL i,#env.open .flR i{opacity:0;transition-delay:1.16s}
-#env.open .flB i{opacity:0;transition-delay:1.32s}
+#env.open .rib{transform:scaleX(0);opacity:0;transition:transform .7s cubic-bezier(.76,0,.24,1) .12s,opacity .3s ease .55s}
+#env.open .bow{opacity:0;animation:bowOff 1.05s cubic-bezier(.45,0,.25,1) forwards}
+@keyframes bowOff{0%{transform:translate(-50%,-38%);opacity:1}28%{transform:translate(-50%,-43%) scale(1.07) rotate(-3deg);opacity:1}100%{transform:translate(-50%,-165%) scale(.62) rotate(16deg);opacity:0}}
+#env.open .ft{transform:rotateX(180deg);transition:transform 1.05s cubic-bezier(.65,0,.25,1) .32s}
+#env.open .ft i{opacity:0;transition:opacity .3s ease 1.05s}
+#env.open .e-card{opacity:1}
+#env.s2 .e-card{--y:-19svh;--s:1}
+@media (min-aspect-ratio:1/1){#env.s2 .e-card{--y:-13svh}}
+#env.s2 .e-card .gl::before{animation:cardGl 1.5s cubic-bezier(.4,0,.2,1) .45s forwards}
+@keyframes cardGl{to{transform:translateX(330%) skewX(-12deg)}}
+#env.s3 .e-base,#env.s3 .flL,#env.s3 .flR,#env.s3 .flB{transform:translateY(108%);transition:transform .9s cubic-bezier(.65,0,.35,1)}
+#env.s4 .e-card{z-index:9;--y:0svh;--s:1.04;transition-duration:.9s}
+#env.s5 .e-card{--s:1.55;opacity:0;filter:blur(6px);transition:transform 1s cubic-bezier(.55,0,.1,1),opacity .8s ease .1s,filter .8s ease}
 #env.gone{display:none}
 @media (max-height:540px){.e-mono,.e-names,.e-date{display:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}.amb{display:none}}
@@ -587,6 +604,7 @@ footer .quote{font-style:italic;font-size:22px;font-weight:500;color:var(--soft)
 <div id="env">
   <div class="wrap" id="envWrap">
     <div class="e-base"></div>
+    <div class="e-card" aria-hidden="true"><i class="gl"></i><small>Vous êtes invités</small><span class="er" style="margin:5cqw 0 6cqw"></span><b>Felicia</b><em>&amp;</em><b>Kevin</b><span class="er"></span><small>27 · 03 · 2027</small></div>
     <div class="fl flL"><i class="f"></i><i class="b"></i></div>
     <div class="fl flR"><i class="f"></i><i class="b"></i></div>
     <div class="fl flB"><i class="s"></i><i class="f"><svg class="e-edge" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M-1 101.6 L50 48.2 L101 101.6"/></svg><span class="e-names">Felicia &amp; Kevin</span><span class="e-date">27 · 03 · 2027</span></i><i class="b"></i></div>
@@ -721,9 +739,14 @@ let opened=false;
 function openEnv(){
   if(opened)return;opened=true;
   env.classList.add('open');
-  if(!reduce)setTimeout(burst,260);
-  setTimeout(()=>{body.classList.remove('locked');main.inert=false;hero.classList.add('shown');ambient($('amb'),Math.max(8,Math.min(22,Math.round(innerWidth/55))));frame()},reduce?60:640);
-  setTimeout(()=>env.classList.add('gone'),reduce?400:2200);
+  const at=(ms,fn)=>setTimeout(fn,reduce?Math.min(ms,60):ms);
+  at(820,()=>env.classList.add('s2'));
+  at(1750,()=>{env.classList.add('s3');body.classList.remove('locked');main.inert=false;frame()});
+  at(2500,()=>env.classList.add('s4'));
+  at(2750,()=>{if(!reduce)burst()});
+  at(2850,()=>hero.classList.add('shown'));
+  at(3050,()=>{env.classList.add('s5');ambient($('amb'),Math.max(8,Math.min(22,Math.round(innerWidth/55))))});
+  setTimeout(()=>env.classList.add('gone'),reduce?400:4200);
 }
 $('envWrap').addEventListener('click',openEnv);
 /* ---------- Musique : démarre à l'ouverture (à 30 s), lecture / pause, chanson suivante ---------- */
